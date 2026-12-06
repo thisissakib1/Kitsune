@@ -16,8 +16,8 @@ type Props = {
 const FeaturedCollection = ({ featuredAnime, loading }: Props) => {
   if (loading || !featuredAnime?.length) return <LoadingSkeleton />;
   return (
-    <Container className="flex flex-col gap-5 items-center lg:items-start py-5">
-      <h5 className="text-2xl font-bold">Featured Collection</h5>
+    <Container className="flex flex-col gap-4 items-center lg:items-start py-8">
+      <h2 className="text-xl font-extrabold tracking-tight text-foreground md:text-2xl">Featured Collection</h2>
       <div className="grid w-full gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
         {featuredAnime.map((category, idx) => (
           <FeaturedCollectionCard
