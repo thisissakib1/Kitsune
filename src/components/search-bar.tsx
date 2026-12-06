@@ -66,7 +66,7 @@ const SearchBar = ({
     <div ref={containerRef} className={cn(["relative w-full min-h-fit", className])}>
       <SearchIcon suppressHydrationWarning className="absolute inset-y-0 left-2 m-auto h-4 w-4" />
       <Input
-        className="w-full h-10 pl-8 text-white border-white"
+        className="w-full h-10 pl-8 text-foreground border-border bg-card"
         placeholder="Enter your keywords to search..."
         onChange={(e) => setSearchValue(e.target.value)}
         onFocus={() => setIsFocused(true)}
@@ -108,7 +108,7 @@ const SearchBar = ({
             {searchResults?.map((anime) => (
               <Link key={anime.id} href={ROUTES.ANIME_DETAILS + "/" + anime.id}>
                 <div
-                  className="flex items-start gap-4 hover:bg-[#121212] rounded-md p-2 cursor-pointer"
+                  className="flex items-start gap-4 hover:bg-background rounded-md p-2 cursor-pointer"
                   onClick={handleAnimeClick}
                 >
                   <div className="h-[6.25rem] w-[5rem] overflow-hidden rounded-md flex-shrink-0">
@@ -139,7 +139,7 @@ const SearchBar = ({
               href={`${ROUTES.SEARCH}?q=${encodeURIComponent(searchValue)}`}
               onClick={handleAnimeClick}
             >
-              <Button className="w-full bg-[#e9376b] text-white">
+              <Button className="w-full bg-primary text-primary-foreground">
                 Show More
               </Button>
             </Link>
@@ -171,7 +171,7 @@ const SearchBar = ({
             {searchResults?.slice(0, 5).map((anime) => (
               <Link key={anime.id} href={ROUTES.ANIME_DETAILS + "/" + anime.id}>
                 <div
-                  className="flex items-center gap-2 hover:bg-[#121212] rounded-md p-1 cursor-pointer"
+                  className="flex items-center gap-2 hover:bg-background rounded-md p-1 cursor-pointer"
                   onClick={handleAnimeClick}
                 >
                   <div className="h-[2.5rem] w-[1.875rem] overflow-hidden rounded-md flex-shrink-0">
@@ -198,7 +198,7 @@ const SearchBar = ({
               href={`${ROUTES.SEARCH}?q=${encodeURIComponent(searchValue)}`}
               onClick={handleAnimeClick}
             >
-              <Button size="sm" className="w-full bg-[#e9376b] text-white">
+              <Button size="sm" className="w-full bg-primary text-primary-foreground">
                 Show More
               </Button>
             </Link>

@@ -143,7 +143,7 @@ export const useGetRecentComments = (limit: number = 10) => {
 
         return res.items;
       } catch (err) {
-        console.error("Failed to fetch recent comments:", err);
+        console.warn("Recent comments unavailable, showing empty state:", err);
         return [];
       }
     },

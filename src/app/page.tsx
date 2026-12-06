@@ -55,7 +55,7 @@ export default function Home() {
   );
 
   return (
-    <div className="flex flex-col bg-[#121212]">
+    <main className="flex flex-col bg-background">
       <HeroSection
         spotlightAnime={spotlightList}
         isDataLoading={isLoadingSpotlight}
@@ -104,6 +104,6 @@ export default function Home() {
         hasNextPage={upcomingRes?.hasNextPage}
         onPageChange={(p) => setUpcomingPage(p)}
       />
-    </div>
+    </main>
   );
 }

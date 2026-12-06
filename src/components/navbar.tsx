@@ -22,6 +22,9 @@ import NavbarAvatar from "./navbar-avatar";
 import { toast } from "sonner";
 
 const menuItems: Array<{ title: string; href?: string }> = [
+  { title: "Home", href: ROUTES.HOME },
+  { title: "Schedule", href: `${ROUTES.HOME}#schedule` },
+  { title: "Browse", href: ROUTES.SEARCH },
   // {
   //   title: "Home",
   //   href: ROUTES.HOME,
@@ -78,36 +81,39 @@ const NavBar = () => {
   return (
     <div
       className={cn([
-        "fixed top-0 left-0 right-0 h-fit w-full z-[100] transition-all duration-300",
-        "backdrop-blur-xl backdrop-saturate-150 border-b",
+        "fixed top-0 left-0 right-0 h-fit w-full z-[100] transition-colors duration-300 border-b",
         isHeaderSticky
-          ? "bg-slate-950/65 border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)]"
-          : "bg-slate-950/35 border-white/5",
+          ? "bg-background/95 backdrop-blur-md border-border"
+          : "bg-gradient-to-b from-background/80 to-transparent border-transparent",
       ])}
     >
-      <Container className="flex items-center justify-between py-2 gap-20 ">
+      <Container className="flex items-center justify-between py-3 gap-6 lg:gap-20">
         <Link
           href={ROUTES.HOME}
           className="flex items-center gap-1 cursor-pointer"
         >
-          <Image src="/icon.png" alt="logo" width={70} height={70} />
+          <Image src="/icon.png" alt="" width={40} height={40} />
           <h1
             className={cn([
               nightTokyo.className,
-              "text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-gray-200 to-pink-600 tracking-widest",
+              "text-xl sm:text-2xl text-primary tracking-normal sm:tracking-widest uppercase",
             ])}
           >
-            Kitsunee
+            Crunchyplay
           </h1>
         </Link>
 
-        <div className="hidden lg:flex items-center gap-10 ml-20">
+        <nav aria-label="Main" className="hidden lg:flex items-center gap-8 ml-12">
           {menuItems.map((menu, idx) => (
-            <Link href={menu.href || "#"} key={idx}>
+            <Link
+              href={menu.href || "#"}
+              key={idx}
+              className="text-sm font-semibold uppercase tracking-wide text-muted-foreground transition-colors hover:text-foreground"
+            >
               {menu.title}
             </Link>
           ))}
-        </div>
+        </nav>
         <div className="w-1/3 hidden lg:flex items-center gap-5">
           <SearchBar />
           {auth.auth ? <NavbarAvatar auth={auth} /> : <LoginPopoverButton />}
@@ -142,6 +148,7 @@ const MobileMenuSheet = ({ trigger }: { trigger: ReactNode }) => {
                 href={menu.href || "#"}
                 key={idx}
                 onClick={() => setOpen(false)}
+                className="text-lg font-bold uppercase tracking-wide text-foreground"
               >
                 {menu.title}
               </Link>
