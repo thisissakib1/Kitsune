@@ -10,7 +10,7 @@ const Footer = () => {
     <footer className="flex w-full flex-col items-center gap-5 border-t border-border bg-card/40 px-5 py-10 text-center">
       <Image
         src="/icon.png"
-        alt="Kitsune logo"
+        alt="Crunchyplay logo"
         width={64}
         height={64}
         suppressHydrationWarning
@@ -36,10 +36,10 @@ const Footer = () => {
         </a>
       </div>
       <p className="max-w-md text-sm text-muted-foreground">
-        Kitsune does not store any files on the server, we only link to the
+        Crunchyplay does not store any files on the server, we only link to the
         media which is hosted on 3rd party services.
       </p>
-      <p className="text-sm text-muted-foreground">&copy; Kitsune</p>
+      <p className="text-sm text-muted-foreground">&copy; Crunchyplay</p>
     </footer>
   );
 };

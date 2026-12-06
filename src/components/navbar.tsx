@@ -92,14 +92,14 @@ const NavBar = () => {
           href={ROUTES.HOME}
           className="flex items-center gap-1 cursor-pointer"
         >
-          <Image src="/icon.png" alt="logo" width={40} height={40} />
+          <Image src="/icon.png" alt="" width={40} height={40} />
           <h1
             className={cn([
               nightTokyo.className,
-              "text-2xl text-primary tracking-widest",
+              "text-xl sm:text-2xl text-primary tracking-normal sm:tracking-widest uppercase",
             ])}
           >
-            Kitsunee
+            Crunchyplay
           </h1>
         </Link>
 
